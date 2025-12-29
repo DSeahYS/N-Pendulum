@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>N-Plus Pendulum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <div id="canvas-container">
+        <canvas id="simCanvas"></canvas>
+    </div>
+
+    <div class="controls">
+        <h1>N-Plus Pendulum</h1>
+        <p class="description">A chaotic gravity-based simulation of an N-link pendulum.</p>
+
+        <div class="input-group">
+            <div class="label-row">
+                <label for="n-slider">Number of Pendulums</label>
+                <span id="n-value">2</span>
+            </div>
+            <input type="range" id="n-slider" min="2" max="5" value="2" step="1">
+        </div>
+
+        <div class="input-group">
+            <div class="label-row">
+                <label for="angle-slider">Initial Angle</label>
+                <span id="angle-value">90°</span>
+            </div>
+            <input type="range" id="angle-slider" min="-180" max="180" value="90" step="5">
+        </div>
+
+        <button id="restart-btn">Restart Simulation</button>
+
+        <p class="info">Trail shows the path of the last bob.</p>
+    </div>
+
+    <div id="formula-overlay">
+        <h3>Lagrangian Dynamics</h3>
+        <div class="formula-row">
+            <span class="symbol">L</span> = <span class="symbol">T</span> - <span class="symbol">V</span>
+        </div>
+        <div class="formula-row">
+            <span class="math">d/dt(∂L/∂q̇) - ∂L/∂q = 0</span>
+        </div>
+        <div class="formula-row">
+            <span class="symbol">T</span> = ½Σ m v²
+        </div>
+        <div class="formula-row">
+            <span class="symbol">V</span> = Σ m g h
+        </div>
+        <div class="formula-row">
+            <span class="math">M(θ)θ̈ + C(θ,θ̇)θ̇ + G(θ) = 0</span>
+        </div>
+    </div>
+
+    <div id="graphs-container">
+        <!-- Graphs content -->
+        <div class="graph-wrapper">
+            <h2>Total Energy (H)</h2>
+            <canvas id="energyGraph"></canvas>
+        </div>
+        <div class="graph-wrapper">
+            <h2>Kinetic Energy (T)</h2>
+            <canvas id="kineticGraph"></canvas>
+        </div>
+        <div class="graph-wrapper">
+            <h2>Potential Energy (V)</h2>
+            <canvas id="potentialGraph"></canvas>
+        </div>
+        <div class="graph-wrapper">
+            <h2>Last Bob Speed (ω<sub>n</sub>)</h2>
+            <canvas id="velocityGraph"></canvas>
+        </div>
+        <div class="graph-wrapper">
+            <h2>Last Bob Accel (α<sub>n</sub>)</h2>
+            <canvas id="accelGraph"></canvas>
+        </div>
+    </div>
+
+    <div id="subtitle-container">
+        <button id="prev-sub" class="sub-nav-btn">❮</button>
+        <div id="subtitle-wrapper">
+            <p id="subtitle-text">Initializing simulation...</p>
+        </div>
+        <button id="next-sub" class="sub-nav-btn">❯</button>
+        <button id="read-all-btn" title="Read All Subtitles">📖</button>
+    </div>
+
+    <div id="read-all-modal" class="hidden">
+        <div class="modal-content">
+            <span id="close-modal">&times;</span>
+            <h2>Physics Explored</h2>
+            <div id="full-script"></div>
+        </div>
+    </div>
+
+    <script src="subtitles.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
