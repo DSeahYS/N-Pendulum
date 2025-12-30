@@ -81,6 +81,19 @@ p.description {
     margin-bottom: 0.5rem;
 }
 
+.checkbox-group {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: auto;
+    cursor: pointer;
+}
+
 label {
     font-size: 0.875rem;
     font-weight: 500;

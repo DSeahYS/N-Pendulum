@@ -39,7 +39,20 @@
             <input type="range" id="angle-slider" min="-180" max="180" value="90" step="5">
         </div>
 
+        <div class="input-group">
+            <div class="label-row">
+                <label for="trail-slider">Trail Length</label>
+                <span id="trail-value">400</span>
+            </div>
+            <input type="range" id="trail-slider" min="100" max="10000" value="400" step="100">
+        </div>
+
         <button id="restart-btn">Restart Simulation</button>
+
+        <div class="input-group checkbox-group">
+            <input type="checkbox" id="transparent-trace-check">
+            <label for="transparent-trace-check">Transparent Trace</label>
+        </div>
 
         <p class="info">Trail shows the path of the last bob.</p>
     </div>

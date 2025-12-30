@@ -310,6 +310,8 @@ const slider = document.getElementById('n-slider');
 const nValueLabel = document.getElementById('n-value');
 const angleSlider = document.getElementById('angle-slider');
 const angleValueLabel = document.getElementById('angle-value');
+const trailSlider = document.getElementById('trail-slider');
+const trailValueLabel = document.getElementById('trail-value');
 const restartBtn = document.getElementById('restart-btn');
 const subtitleText = document.getElementById('subtitle-text');
 const prevBtn = document.getElementById('prev-sub');
@@ -318,6 +320,7 @@ const readAllBtn = document.getElementById('read-all-btn');
 const modal = document.getElementById('read-all-modal');
 const closeModal = document.getElementById('close-modal');
 const fullScriptContainer = document.getElementById('full-script');
+const transparentTraceCheck = document.getElementById('transparent-trace-check');
 
 let width, height;
 let sim;
@@ -436,6 +439,9 @@ function initSim() {
     for (let i = 0; i < n; i++) sim.l[i] = baseL;
 
     sim.reset(angle);
+
+    // Set initial trail length from slider
+    sim.maxTrailLength = parseInt(trailSlider.value);
 }
 
 function draw() {
@@ -449,6 +455,9 @@ function draw() {
     if (sim.trail.length > 1) {
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
+
+        const isTransparent = transparentTraceCheck.checked;
+
         for (let i = 0; i < sim.trail.length - 1; i++) {
             const p1 = sim.trail[i];
             const p2 = sim.trail[i + 1];
@@ -459,11 +468,18 @@ function draw() {
             ctx.moveTo(p1.x * scale, p1.y * scale);
             ctx.lineTo(p2.x * scale, p2.y * scale);
 
-            // Neon gradient effect
-            ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
-            ctx.lineWidth = 4 * alpha;
-            ctx.shadowBlur = 10 * alpha;
-            ctx.shadowColor = '#00f2fe';
+            if (isTransparent) {
+                // Transparent, longer path style
+                ctx.strokeStyle = `rgba(0, 242, 254, ${alpha * 0.15})`; // Much lower opacity
+                ctx.lineWidth = 1; // Thinner
+                ctx.shadowBlur = 0; // No glow
+            } else {
+                // Original Neon gradient effect
+                ctx.strokeStyle = `rgba(0, 242, 254, ${alpha})`;
+                ctx.lineWidth = 4 * alpha;
+                ctx.shadowBlur = 10 * alpha;
+                ctx.shadowColor = '#00f2fe';
+            }
 
             ctx.stroke();
         }
@@ -558,6 +574,23 @@ angleSlider.addEventListener('change', () => {
 
 restartBtn.addEventListener('click', () => {
     initSim(); // Resets with current slider value
+});
+
+transparentTraceCheck.addEventListener('change', () => {
+    // Transparency style is handled in draw()
+    // We NO LONGER override maxTrailLength here, to respect the user's slider
+});
+
+trailSlider.addEventListener('input', () => {
+    const val = parseInt(trailSlider.value);
+    trailValueLabel.textContent = val;
+    if (sim) {
+        sim.maxTrailLength = val;
+        // If shortening, trim immediately
+        if (sim.trail.length > val) {
+            sim.trail = sim.trail.slice(sim.trail.length - val);
+        }
+    }
 });
 
 // Start
